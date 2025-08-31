@@ -36,9 +36,6 @@ function hitung() {
 
   let maxI = x.sqrt().floor().toNumber();
   // cari faktor kuadrat
- let hasilnya = [];
-
-let maxI = x.sqrt().floor().toNumber();
 
 let loopLimit = 1000;
 let iter = 0;
