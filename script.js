@@ -30,15 +30,47 @@ function hitung() {
 
     return;
   }
-
-  // cari faktor kuadrat
-
   let bilangan = [];
 
   let hasilnya = [];
 
   let maxI = x.sqrt().floor().toNumber();
+  // cari faktor kuadrat
+ let hasilnya = [];
 
+let maxI = x.sqrt().floor().toNumber();
+
+let loopLimit = 1000;
+let iter = 0;
+
+for (let i = maxI; i >= 1; i--) {
+  if (++iter > loopLimit) {
+    console.error("Loop dihentikan: melebihi batas iterasi", loopLimit);
+    alert("Besar kali woii", angka);
+    break;
+  }
+
+  let kuadrat = i * i; // pakai number biasa
+  if (x.mod(kuadrat).equals(0)) {
+    let faktorLuar = i;
+    let faktorDalam = x.div(kuadrat);
+
+    if (faktorDalam.equals(1)) {
+      hasilnya.push(faktorLuar.toString()); // perfect square
+    } else {
+      hasilnya.push(faktorLuar.toString() + "√" + faktorDalam.toString());
+    }
+    break; // langsung berhenti, karena ini faktor kuadrat terbesar
+  }
+}
+
+// tampilkan hasil
+if (hasilnya.length > 0) {
+  hasil.innerHTML = hasilnya.join("<br>");
+} else {
+  hasil.innerText = "Tidak bisa disederhanakan";
+}
+/*
   let loopLimit = 1000;
 
   let iter = 0;
@@ -72,7 +104,7 @@ function hitung() {
   } else {
     hasil.innerText = "Tidak bisa disederhanakan";
   }
-
+*/
   // debug log
 
   console.log(
