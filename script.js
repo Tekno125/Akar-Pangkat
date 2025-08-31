@@ -39,14 +39,14 @@ function hitung() {
 
   let maxI = x.sqrt().floor().toNumber();
 
-  let loopLimit = Math.min(maxI + 10, 1_000_000);
+  let loopLimit = 1000;
 
   let iter = 0;
 
   for (let i = new Decimal(1); i.pow(2).lessThanOrEqualTo(x); i = i.plus(1)) {
     if (++iter > loopLimit) {
       console.error("Loop dihentikan: melebihi batas iterasi", loopLimit);
-
+      alert("Besar kali woii", angka);
       break;
     }
 
