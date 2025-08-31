@@ -50,6 +50,8 @@ for (let i = maxI; i >= 1; i--) {
     break;
   }
 
+  hasil.innerHTML = "Cek i =", i;
+
   let kuadrat = i * i; // pakai number biasa
   if (x.mod(kuadrat).equals(0)) {
     let faktorLuar = i;
