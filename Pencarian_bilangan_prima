@@ -1,0 +1,28 @@
+const angka = 320;
+const prima = [2];
+
+const limit = Math.floor(Math.sqrt(angka));
+
+for (let i = 3; i <= limit; i += 2) { // hanya bilangan ganjil
+  
+  let isPrima = true;
+  const akar = Math.floor(Math.sqrt(i));
+  
+  for (let n = 0; n < prima.length; n++) {
+    const p = prima[n];
+        
+    if (p > akar) {
+      break;
+    }
+    if (i % p === 0) {
+      isPrima = false;
+      break;
+    }
+  }
+
+  if (isPrima) {
+    prima.push(i);
+  }
+}
+
+console.log("\nHasil prima:", prima);
