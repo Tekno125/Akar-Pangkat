@@ -1,28 +1,12 @@
-const angka = 320;
-const prima = [2];
-
-const limit = Math.floor(Math.sqrt(angka));
-
-for (let i = 3; i <= limit; i += 2) { // hanya bilangan ganjil
-  
-  let isPrima = true;
-  const akar = Math.floor(Math.sqrt(i));
-  
-  for (let n = 0; n < prima.length; n++) {
-    const p = prima[n];
-        
-    if (p > akar) {
-      break;
-    }
-    if (i % p === 0) {
-      isPrima = false;
+function arrayPangkat(baseMax, pangkat, limit) {
+  const arr = [];
+  for (let i = 1; i <= baseMax; i++) {
+    const hasil = i ** pangkat;
+    if (hasil <= limit) {
+      arr.push(hasil);
+    } else {
       break;
     }
   }
-
-  if (isPrima) {
-    prima.push(i);
-  }
+  return arr;
 }
-
-console.log("\nHasil prima:", prima);
