@@ -9,19 +9,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Mencari nilai akar pangkat</title>
-
+<style>
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f7fafc;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 420px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+  padding: 32px 24px 24px 24px;
+}
+h2 {
+  text-align: center;
+  color: #0b3d91;
+  margin-bottom: 24px;
+}
+.input-group {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+input[type=number] {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 1.1em;
+  border-radius: 8px;
+  border: 1px solid #c7d3e0;
+}
+button {
+  background: #0b3d91;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 16px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #1656b6;
+}
+.output-card {
+  background: #eff3fb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 12px;
+  box-shadow: 0 2px 6px rgba(11,61,145,0.04);
+}
+.output-card ul {
+  padding-left: 22px;
+  margin: 14px 0 0 0;
+}
+.output-card li {
+  margin-bottom: 6px;
+}
+.final-result {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #0b3d91;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.final-result .icon {
+  font-size: 1.3em;
+}
+</style>
 </head>
 
 <body>
 
   <h3>Masukkan nilai akarnya</h3>
 
-  <input type="number" id="akarnya" placeholder="misal: 100" />
-
-  <button onclick="hitung()">Hitung</button>
-
-  <h3>Hasil</h3>
+<div class="container">
+  <h2>Penyederhanaan Akar</h2>
+  <div class="input-group">
+    <input type="number" id="akarnya" placeholder="Masukkan bilangan bulat positif">
+    <button onclick="hitung()">Hitung!</button>
+  </div>
   <div id="output"></div>
+</div>
 
   <script src="https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js"></script>
   <script  src="./script.js"></script>
