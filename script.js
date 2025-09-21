@@ -54,26 +54,28 @@ function simplifyHybridWithPrimes(n) {
 function hitung() {
   let hasil = document.getElementById("output");
   let nilai = document.getElementById("akarnya").value;
-  let angka = parseFloat(nilai);
-
-  if (isNaN(angka) || !Number.isInteger(angka) || angka <= 0) {
-    hasil.innerText = "Masukkan bilangan bulat positif!";
+  let angka = parseInt(nilai);
+  if (isNaN(angka) || angka <= 0) {
+    hasil.innerHTML = `<div class="output-card">Masukkan bilangan bulat positif!</div>`;
     return;
   }
-
   try {
     const { hasil: hasilAkar, langkah } = simplifyHybridWithPrimes(angka);
-    let html = `<b>Penyederhanaan √${angka}:</b><br>`;
+    let html = `<div class="output-card">`;
+    html += `<div><b>Penyederhanaan √${angka}:</b></div>`;
     if (langkah.length > 0) {
+      html += `<ul>`;
       langkah.forEach((l, i) => {
-        html += `Langkah ${i + 1}: ${l}<br>`;
+        html += `<li>Langkah ${i+1}: <span style="color:#1656b6">${l}</span></li>`;
       });
+      html += `</ul>`;
     } else {
-      html += "(tidak ada faktor kuadrat kecil yang dikeluarkan)<br>";
+      html += `<div>(tidak ada faktor kuadrat kecil yang dikeluarkan)</div>`;
     }
-    html += `<b>Hasil akhir: ${hasilAkar}</b>`;
+    html += `<div class="final-result"><span class="icon">✅</span> ${hasilAkar}</div>`;
+    html += `</div>`;
     hasil.innerHTML = html;
   } catch (e) {
-    hasil.innerText = e.message;
+    hasil.innerHTML = `<div class="output-card">${e.message}</div>`;
   }
 }
