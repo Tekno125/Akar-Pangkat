@@ -1,3 +1,37 @@
+function hitung() {
+  let hasil = document.getElementById("output");
+  let nilai = document.getElementById("akarnya").value;
+  let angka = parseInt(nilai);
+  if (isNaN(angka) || angka <= 0) {
+    hasil.innerHTML = `<div class="output-card">Masukkan bilangan bulat positif!</div>`;
+    return;
+  }
+  try {
+    const { hasil: hasilAkar, langkah } = simplifyHybridWithPrimes(angka);
+    let html = `<div class="output-card">`;
+    html += `<div><b>Penyederhanaan √${angka}:</b></div>`;
+    if (langkah.length > 0) {
+      html += `<ul>`;
+      langkah.forEach((l, i) => {
+        html += `<li>Langkah ${i+1}: <span style="color:#1656b6">${l}</span></li>`;
+      });
+      html += `</ul>`;
+    } else {
+      html += `<div>(tidak ada faktor kuadrat kecil yang dikeluarkan)</div>`;
+    }
+    html += `<div class="final-result"><span class="icon">✅</span> ${hasilAkar}</div>`;
+    html += `</div>`;
+    hasil.innerHTML = html;
+  } catch (e) {
+    hasil.innerHTML = `<div class="output-card">${e.message}</div>`;
+  }
+}
+
+function resetOutput() {
+      document.getElementById("akarnya").value = "";
+      document.getElementById("output").innerHTML = "";
+}
+
 const PrimeStore = {
   primes: [2],
   maxLimit: 2,
@@ -51,33 +85,4 @@ function simplifyHybridWithPrimes(n) {
   }
   const hasil = (sisa === 1) ? `${k}` : (k === 1 ? `√${sisa}` : `${k}√${sisa}`);
   return { n, hasil, langkah };
-}
-
-function hitung() {
-  let hasil = document.getElementById("output");
-  let nilai = document.getElementById("akarnya").value;
-  let angka = parseInt(nilai);
-  if (isNaN(angka) || angka <= 0) {
-    hasil.innerHTML = `<div class="output-card">Masukkan bilangan bulat positif!</div>`;
-    return;
-  }
-  try {
-    const { hasil: hasilAkar, langkah } = simplifyHybridWithPrimes(angka);
-    let html = `<div class="output-card">`;
-    html += `<div><b>Penyederhanaan √${angka}:</b></div>`;
-    if (langkah.length > 0) {
-      html += `<ul>`;
-      langkah.forEach((l, i) => {
-        html += `<li>Langkah ${i+1}: <span style="color:#1656b6">${l}</span></li>`;
-      });
-      html += `</ul>`;
-    } else {
-      html += `<div>(tidak ada faktor kuadrat kecil yang dikeluarkan)</div>`;
-    }
-    html += `<div class="final-result"><span class="icon">✅</span> ${hasilAkar}</div>`;
-    html += `</div>`;
-    hasil.innerHTML = html;
-  } catch (e) {
-    hasil.innerHTML = `<div class="output-card">${e.message}</div>`;
-  }
 }
