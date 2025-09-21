@@ -1,6 +1,14 @@
+let akarnya = document.getElementById("akarnya");
+
+akarnya.addEventListener('input', function() {
+  if (this.value.length > this.maxLength) {
+    this.value = this.value.slice(0, this.maxLength);
+  }
+});
+
 function hitung() {
   let hasil = document.getElementById("output");
-  let nilai = document.getElementById("akarnya").value;
+  let nilai = akarnya.value;
   let angka = parseInt(nilai);
   if (isNaN(angka) || angka <= 0) {
     hasil.innerHTML = `<div class="output-card">Masukkan bilangan bulat positif!</div>`;
