@@ -22,7 +22,8 @@ function simplifyHybridWithPrimes(n) {
     throw new Error("Masukkan bilangan bulat biasa, bukan pecahan atau Infinity.");
   }
   if (n <= 0 || n > Number.MAX_SAFE_INTEGER) {
-    throw new Error("Masukkan bilangan bulat positif yang aman (<= Number.MAX_SAFE_INTEGER).");
+    throw new Error("Input melewati batas!");
+    alert("Angka terlalu besar!");
   }
   let sisa = n;
   let k = 1;
