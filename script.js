@@ -19,11 +19,12 @@ const PrimeStore = {
 
 function simplifyHybridWithPrimes(n) {
   if (!Number.isFinite(n) || !Number.isInteger(n)) {
-    throw new Error("Masukkan bilangan bulat biasa, bukan pecahan atau Infinity.");
+    alert("Masukkan nilai dengan benar");
+    throw new Error("Masukkan bilangan bulat biasa dan positif, bukan pecahan atau Infinity.");
   }
   if (n <= 0 || n > Number.MAX_SAFE_INTEGER) {
+    alert("Nilai terlalu besar!");
     throw new Error("Input melewati batas!");
-    alert("Angka terlalu besar!");
   }
   let sisa = n;
   let k = 1;
